@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0] - 2026-05-22
+
+### Skill content
+
+- `references/yaml-configs.md`: added pin advanced schema, time duration formats, expanded filter catalogue (27+ types: `median`, `delta`, `throttle`, `debounce`, `calibrate_linear`, etc.), packages `!extend`/`!remove`, remote GitHub packages, `disabled_by_default`, `expire_after`, `on_raw_value`
+- `references/home-assistant.md`: fixed critical error (HA disables device actions by default — must be enabled per device); added `reboot_timeout` gotcha, `api.connected` condition, action responses (ESPHome 2025.10.0+), device replacement (ESPHome 2025.4.0+)
+- `references/debugging.md`: added `fast_connect` for hidden SSIDs, CPU frequency tuning, log level impact on single-core networking, USB charging-only cable checklist, NVS overflow recovery for `restore_value` failures
+
+### Repo structure
+
+- Single canonical location per skill: everything (SKILL.md, references, README, CHANGELOG, LICENSE, scripts) now lives under `skills/<name>/` — no separate wrapper directory
+- Native runtime discovery wired up: `.claude/skills/` symlink (Claude Code), `.opencode/skills/` symlink (OpenCode), `GEMINI.md` (Gemini CLI), `AGENTS.md` (Codex)
+- OpenCode plugin support: `package.json` + `.opencode/plugins/agent-skills.js` — install via `opencode.json` plugin entry
+- CI workflow path updated to match consolidated layout
+
 ## [0.1.0] - 2026-05-22
 
 Initial release.
