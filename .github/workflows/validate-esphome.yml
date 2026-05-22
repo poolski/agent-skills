@@ -1,0 +1,40 @@
+name: Validate esphome-components skill
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "esphome-components-skill/**"
+  pull_request:
+    branches: [main]
+    paths:
+      - "esphome-components-skill/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Validate skill structure
+        run: python esphome-components-skill/scripts/validate_skill.py esphome-components-skill/skills/esphome-components
+
+      - name: Build .skill bundle
+        run: |
+          cd esphome-components-skill/skills
+          zip -r ../../esphome-components.skill esphome-components/
+          ls -la ../../esphome-components.skill
+
+      - name: Upload .skill artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: esphome-components-skill
+          path: esphome-components.skill
