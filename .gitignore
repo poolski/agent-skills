@@ -1,0 +1,16 @@
+# Build artifacts
+*.skill
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# These are intentionally tracked in this repo — override global gitignore
+# which treats them as personal config in normal projects.
+!.claude/
+!.opencode/
+!AGENTS.md
+!GEMINI.md

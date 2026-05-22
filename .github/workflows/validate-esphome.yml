@@ -25,13 +25,13 @@ jobs:
         run: pip install pyyaml
 
       - name: Validate skill structure
-        run: python esphome-components-skill/scripts/validate_skill.py esphome-components-skill/skills/esphome-components
+        run: python esphome-components-skill/scripts/validate_skill.py skills/esphome-components
 
       - name: Build .skill bundle
         run: |
-          cd esphome-components-skill/skills
-          zip -r ../../esphome-components.skill esphome-components/
-          ls -la ../../esphome-components.skill
+          cd skills
+          zip -r ../esphome-components.skill esphome-components/
+          ls -la ../esphome-components.skill
 
       - name: Upload .skill artifact
         uses: actions/upload-artifact@v4

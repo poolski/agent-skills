@@ -34,15 +34,12 @@ Claude Code reads skills from `~/.claude/skills/` (user-level, available in ever
 ```bash
 # Clone this repo somewhere
 git clone https://github.com/poolski/agent-skills.git
-cd agent-skills/esphome-components-skill
 
 # User-level install (available everywhere)
-mkdir -p ~/.claude/skills
-cp -r skills/esphome-components ~/.claude/skills/
+cp -r agent-skills/skills/esphome-components ~/.claude/skills/
 
 # OR project-scoped install (only available in this project)
-mkdir -p /path/to/your/project/.claude/skills
-cp -r skills/esphome-components /path/to/your/project/.claude/skills/
+cp -r agent-skills/skills/esphome-components /path/to/your/project/.claude/skills/
 ```
 
 Restart Claude Code and the skill will be auto-discovered. Verify with `/skills` or by mentioning ESPHome in conversation — Claude should consult the skill.
@@ -55,9 +52,8 @@ Build the bundle:
 
 ```bash
 # From the repo root
-cd skills
+cd agent-skills/skills
 zip -r esphome-components.skill esphome-components/
-mv esphome-components.skill ../
 ```
 
 Then in claude.ai: **Settings → Capabilities → Skills → Upload**, and select `esphome-components.skill`.
@@ -103,7 +99,7 @@ If you find the skill not firing when it should (or firing when it shouldn't), t
 ## Updating
 
 ```bash
-cd path/to/esphome-components-skill
+cd agent-skills
 git pull
 # Then re-run whichever install step you used above
 ```

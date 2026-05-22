@@ -1,0 +1,7 @@
+{
+  "name": "agent-skills",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent skills for ESPHome and other domains",
+  "main": ".opencode/plugins/agent-skills.js"
+}
