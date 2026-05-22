@@ -1,4 +1,4 @@
-# esphome-components-skill
+# esphome-components
 
 An [agent skill](https://www.anthropic.com/news/skills) for working with [ESPHome](https://esphome.io/) on ESP32 (including S3/C3/C6) and ESP8266 devices, with a focus on:
 

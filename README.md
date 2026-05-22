@@ -8,7 +8,7 @@ Skills follow the [Anthropic Skills convention](https://www.anthropic.com/news/s
 
 | Skill | Description |
 |-------|-------------|
-| [`esphome-components`](skills/esphome-components/) | ESPHome YAML configs, C++ external components, Home Assistant integration, debugging |
+| [`esphome-components`](skills/esphome-components/README.md) | ESPHome YAML configs, C++ external components, Home Assistant integration, debugging |
 
 ## Installation
 
@@ -109,10 +109,10 @@ git pull
 
 ## Contributing
 
-PRs welcome. Each skill lives in its own subdirectory (`<skill-name>-skill/`) and all installable skill content lives under `skills/`. Run the validator before opening a PR:
+PRs welcome. Each skill lives under `skills/<name>/` alongside its own README, CHANGELOG, and validator script. Run the validator before opening a PR:
 
 ```bash
-python esphome-components-skill/scripts/validate_skill.py skills/esphome-components
+python skills/esphome-components/scripts/validate_skill.py skills/esphome-components
 ```
 
 CI runs validation and builds `.skill` bundles automatically on push.

@@ -25,7 +25,7 @@ jobs:
         run: pip install pyyaml
 
       - name: Validate skill structure
-        run: python esphome-components-skill/scripts/validate_skill.py skills/esphome-components
+        run: python skills/esphome-components/scripts/validate_skill.py skills/esphome-components
 
       - name: Build .skill bundle
         run: |
